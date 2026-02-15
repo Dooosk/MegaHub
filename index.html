@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaHub | Reader</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">MEGA<span>HUB</span></div>
+            <div class="tagline">READER</div>
+        </header>
+
+        <main>
+            <section class="upload-area">
+                <label for="filePicker" class="drop-zone">
+                    <span class="icon">📁</span>
+                    <span class="text">ОТКРЫТЬ PDF, DOCX ИЛИ TXT</span>
+                    <input type="file" id="filePicker" accept=".pdf,.docx,.txt" hidden>
+                </label>
+            </section>
+
+            <section class="editor-area">
+                <textarea id="mainEditor" placeholder="Текст из документа появится здесь..."></textarea>
+            </section>
+
+            <section class="settings-panel">
+                <div class="setting-row wide">
+                    <label>Голос системы</label>
+                    <select id="voiceSelect"></select>
+                </div>
+                
+                <div class="setting-row">
+                    <label>Скорость: <span id="rVal">1.0</span>x</label>
+                    <input type="range" id="rate" min="0.5" max="2.5" value="1.0" step="0.1">
+                </div>
+
+                <div class="setting-row">
+                    <label>Тон: <span id="pVal">1.0</span></label>
+                    <input type="range" id="pitch" min="0.5" max="1.5" value="1.0" step="0.1">
+                </div>
+
+                <div class="setting-row">
+                    <label>Громкость: <span id="vVal">1.0</span></label>
+                    <input type="range" id="volume" min="0" max="1" value="1.0" step="0.1">
+                </div>
+            </section>
+
+            <footer class="controls">
+                <button class="btn btn-play" onclick="app.readAll()">ЧИТАТЬ ВСЁ</button>
+                <button class="btn btn-focus" onclick="app.readSelected()">ВЫДЕЛЕННОЕ</button>
+                <button class="btn btn-stop" onclick="app.stop()">СТОП</button>
+            </footer>
+        </main>
+
+        <div id="statusBar" class="status-bar">Система готова к работе</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
